@@ -1,0 +1,52 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+.secrets/
+*.key
+*.pem
+*.pfx
+*cookie*
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local installation targets & temporary outputs
+.agents/
+tmp/
+dist/
+build/
+*.log
+
+# Databases & media assets (never commit generated media or weights)
+*.db
+*.sqlite
+*.sqlite3
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

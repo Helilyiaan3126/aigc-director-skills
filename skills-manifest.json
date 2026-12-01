@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "Helilyiaan3126/aigc-director-skills",
+  "version": "0.1.0",
+  "license": "MIT",
+  "companion_repositories": [
+    {
+      "name": "minimax-h3-profile-engine",
+      "url": "https://github.com/Helilyiaan3126/minimax-h3-profile-engine",
+      "role": "Declarative workflow compiler, approval gate, and read-only profile runtime for MiniMax H3, Krea 2, MOSS-Image, and RelayVSR."
+    }
+  ],
+  "supported_agents": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "default_install_dir": "~/.claude/skills"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "default_install_dir": "~/.codex/skills"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "default_install_dir": "~/.gemini/skills"
+    },
+    {
+      "id": "t3-code",
+      "name": "T3 Code (Project Workspace)",
+      "default_install_dir": ".agents/skills"
+    }
+  ],
+  "skills": [
+    {
+      "name": "write-h3-storyboard-prompt",
+      "path": "skills/write-h3-storyboard-prompt",
+      "entry": "skills/write-h3-storyboard-prompt/SKILL.md",
+      "references": [],
+      "category": "aigc-storyboard",
+      "language": "zh-CN",
+      "summary": "为 MiniMax H3 新镜头撰写 900–1150 字动作/运镜分镜 Prompt，并按目标机位精确切片 <=4 张互斥参考图。",
+      "triggers": [
+        "开拍 MiniMax H3 新镜头前撰写分镜 Prompt",
+        "挑选与裁剪 9:16 / 16:9 目标机位参考切片",
+        "排查首帧冲突、负向提示词清零或 3D 塑料感退化"
+      ],
+      "prerequisites": [
+        "MiniMax H3 分镜素材与 Character Bible（角色设定集）",
+        "可选：外部题材路由技能集（H3_PROMPT_STUDIO_DIR）"
+      ],
+      "env_vars": [
+        "H3_PROMPT_STUDIO_DIR"
+      ],
+      "supported_agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "t3-code"
+      ],
+      "install_subdir": "write-h3-storyboard-prompt",
+      "companion_skills": [
+        "run-minimax-h3-profile-pipeline",
+        "moss-k2-art-director",
+        "h3-2d-action-master"
+      ]
+    },
+    {
+      "name": "moss-k2-art-director",
+      "path": "skills/moss-k2-art-director",
+      "entry": "skills/moss-k2-art-director/SKILL.md",
+      "references": [
+        "skills/moss-k2-art-director/references/moss-k2-workflows.md"
+      ],
+      "category": "aigc-art-direction",
+      "language": "en",
+      "summary": "在 16GB 显存本地 ComfyUI 上编排 MOSS-Image + Krea 2 双阶段艺术静帧、清晰中文招牌排版、2D 战斗关键帧与风格参考扩展。",
+      "triggers": [
+        "生成带清晰中文或双语招牌的复杂排版插画与场景图",
+        "制作喂给 MiniMax H3 FL2VA 的 2D 动漫打斗开场关键帧",
+        "使用 Krea 2 Style Reference 锁定已有项目的绘本/水粉画风"
+      ],
+      "prerequisites": [
+        "ComfyUI（推荐 16GB VRAM / 32GB RAM，支持 POST /free 清显存）",
+        "MOSS-Image (OpenMOSS 5B) 与 Krea 2 模型及对应 LoRA 权重"
+      ],
+      "env_vars": [
+        "COMFYUI_URL",
+        "H3_WORKFLOWS_DIR",
+        "H3_MODELS_DIR"
+      ],
+      "supported_agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "t3-code"
+      ],
+      "install_subdir": "moss-k2-art-director",
+      "companion_skills": [
+        "h3-2d-action-master",
+        "write-h3-storyboard-prompt"
+      ]
+    },
+    {
+      "name": "h3-2d-action-master",
+      "path": "skills/h3-2d-action-master",
+      "entry": "skills/h3-2d-action-master/SKILL.md",
+      "references": [
+        "skills/h3-2d-action-master/references/sakuga-and-actiongraft.md"
+      ],
+      "category": "aigc-2d-action",
+      "language": "en",
+      "summary": "在 16GB 显存 ComfyUI 上标定 MiniMax H3 2D 动漫作画与高节奏打斗管线（FL2VA Sakuga、Ref2VA CombatBoost + ActionGraft + SemanticBridge 与 RelayVSR 2K 超分）。",
+      "triggers": [
+        "配置 H3 2D 动漫与武打动作 LoRA 叠权与采样器规则",
+        "排查 768p 夜景黑屏退化、纸片人对峙、兵器错乱或光效串色",
+        "编写 5 秒（124 帧）与 10 秒（243 帧）5 镜高速打斗分镜"
+      ],
+      "prerequisites": [
+        "ComfyUI（16GB VRAM）与 MiniMax H3 FL2VA / Ref2VA 底模",
+        "开源 2D/动作 LoRA 栈（Anime2D / WushuV8 / Combat_V2 / ActionGraft / Motion_Repair_V2）",
+        "RelayVSR x2（用于保音轨 2K 超分）"
+      ],
+      "env_vars": [
+        "H3_WORKFLOWS_DIR",
+        "H3_MODELS_DIR",
+        "COMFYUI_URL"
+      ],
+      "supported_agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "t3-code"
+      ],
+      "install_subdir": "h3-2d-action-master",
+      "companion_skills": [
+        "moss-k2-art-director",
+        "write-h3-storyboard-prompt",
+        "run-minimax-h3-profile-pipeline"
+      ]
+    },
+    {
+      "name": "run-minimax-h3-profile-pipeline",
+      "path": "skills/run-minimax-h3-profile-pipeline",
+      "entry": "skills/run-minimax-h3-profile-pipeline/SKILL.md",
+      "references": [],
+      "category": "aigc-video-execution",
+      "language": "zh-CN",
+      "summary": "按固化只读 Profile 调度 MiniMax H3 视频出片：选型、校验 17*k+5 帧网格与 32 倍数分辨率、规避 speed_slider 禁词拦截与 AdaLN 卡死故障。",
+      "triggers": [
+        "为新镜头选定 MiniMax H3 固化 Profile 并校验帧网格与分辨率",
+        "通过 minimax-h3-profile-engine 提交视频生成或独立 RelayVSR 2K 超分",
+        "处置 8 步档 Larry 节点 AdaLN 数据搬运卡死或编译门禁拦截"
+      ],
+      "prerequisites": [
+        "minimax-h3-profile-engine（提供 /api/profiles 与编译门禁）",
+        "ComfyUI 本地或云端渲染后端（如 A100/G4 或本地 16GB GPU）",
+        "Python 3.10+"
+      ],
+      "env_vars": [
+        "H3_ENGINE_ROOT",
+        "H3_ENGINE_URL"
+      ],
+      "supported_agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "t3-code"
+      ],
+      "install_subdir": "run-minimax-h3-profile-pipeline",
+      "companion_skills": [
+        "write-h3-storyboard-prompt",
+        "h3-2d-action-master"
+      ]
+    },
+    {
+      "name": "compile-audio-into-html-tutorial",
+      "path": "skills/compile-audio-into-html-tutorial",
+      "entry": "skills/compile-audio-into-html-tutorial/SKILL.md",
+      "references": [],
+      "category": "tutorial-authoring",
+      "language": "zh-CN",
+      "summary": "把课程、会议或实操讲解录音与转写稿提炼为单一知识主线，产出零外部依赖、带单键互动热区与五段式精讲的单文件 HTML 教程。",
+      "triggers": [
+        "将课程/实操讲解录音或原始转写稿重构为交互式单文件 HTML 教程",
+        "基于真机软件截图制作 5–9 个独立单键热区与沉浸式导览卡片",
+        "按零防御性叙述与五段式精讲规范审校交付教学网页"
+      ],
+      "prerequisites": [
+        "原始讲解录音或完整转写文本与真机界面截图",
+        "可选：Python / FFmpeg / Whisper（仅在需要自行转写音频或裁切截图时）"
+      ],
+      "env_vars": [],
+      "supported_agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "t3-code"
+      ],
+      "install_subdir": "compile-audio-into-html-tutorial",
+      "companion_skills": []
+    }
+  ]
+}
