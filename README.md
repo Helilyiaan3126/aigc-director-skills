@@ -2,11 +2,14 @@
 
 [English](./README_EN.md) | **简体中文**
 
+![Status: Archived Snapshot](https://img.shields.io/badge/Status-Archived%20Snapshot-6e7781)
 ![Visibility: Public](https://img.shields.io/badge/Visibility-Public-2ea043)
 ![Skills: 5 Production Packs](https://img.shields.io/badge/Skills-5%20Production%20Packs-1f6feb)
 ![Python: 3.10+ Stdlib](https://img.shields.io/badge/Python-3.10%2B%20Stdlib-3776ab)
 ![License: MIT](https://img.shields.io/badge/License-MIT-8957e5)
 ![Hygiene: Zero Local Paths](https://img.shields.io/badge/Hygiene-Zero%20Local%20Paths-0078d4)
+
+> **归档公告（Archived Snapshot）**：本仓库已于 2026-12-01 转为只读历史快照归档（不再在此接受新变更）。后续活跃的个人工作方式与导演 Agent Skills 已统一整合进作者维护的私有单源技能仓。本快照中的 5 项技能与安装脚本仍可按 MIT 协议离线使用与单测。
 
 > **定位一句话**：一套面向 AI 编程与创作助手（Claude Code、Codex、Antigravity、T3 Code）的开源 **Agent Skills（智能体技能包）** 合集，将专业导演分镜门禁、MiniMax H3 硬约束防踩坑、MOSS + Krea 2 双阶段美术关键帧、2D 动漫打斗作画标定，以及录音转交互式单文件 HTML 教程的方法论封装成可按需加载、可单测校验的工程化技能。
 >

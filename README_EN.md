@@ -2,11 +2,14 @@
 
 **English** | [简体中文](./README.md)
 
+![Status: Archived Snapshot](https://img.shields.io/badge/Status-Archived%20Snapshot-6e7781)
 ![Visibility: Public](https://img.shields.io/badge/Visibility-Public-2ea043)
 ![Skills: 5 Production Packs](https://img.shields.io/badge/Skills-5%20Production%20Packs-1f6feb)
 ![Python: 3.10+ Stdlib](https://img.shields.io/badge/Python-3.10%2B%20Stdlib-3776ab)
 ![License: MIT](https://img.shields.io/badge/License-MIT-8957e5)
 ![Hygiene: Zero Local Paths](https://img.shields.io/badge/Hygiene-Zero%20Local%20Paths-0078d4)
+
+> **Archival Notice**: This repository was archived as a read-only public snapshot on 2026-12-01. Ongoing personal workflow and director Agent Skills are now maintained in a unified private single-source repository. The five MIT-licensed skill packs and stdlib installer in this snapshot remain intact for reference and offline testing.
 
 > **One-Line Positioning**: An open-source collection of **Agent Skills** for AI coding and creative assistants (Claude Code, Codex, Antigravity, T3 Code) that encodes battle-tested director storyboard gates, MiniMax H3 hard constraints, two-stage MOSS-Image + Krea 2 art keyframes, 16GB 2D anime combat calibration, and audio-to-interactive-HTML tutorial authoring into portable, unit-tested Markdown packs.
 >

@@ -2,6 +2,11 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 约定记录 **`aigc-director-skills`** 的主要变更。
 
+## [0.1.1] - 2026-12-01
+
+### Changed
+- 在中英文 README 顶部补充只读归档公告：本仓库保留为历史公开快照，个人活跃工作方式与导演 Agent Skills 已整合迁入统一私有单源总仓维护。
+
 ## [0.1.0] - 2026-12-01
 
 ### 新增 (Added)
